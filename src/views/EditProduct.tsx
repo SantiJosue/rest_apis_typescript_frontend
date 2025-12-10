@@ -3,6 +3,7 @@ import ErrorMessage from "../components/ErrorMessage";
 import { getProductById, updateProduct } from "../services/ProductService";
 import type { Product } from "../types";
 import ProductForm from "../components/ProductForm";
+import { toast } from "sonner";
 
 // eslint-disable-next-line react-refresh/only-export-components
 export async function loader({ params }: LoaderFunctionArgs) {
@@ -27,6 +28,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
     }
     if (params.id !== undefined) {
         await updateProduct(data, Number(params.id))
+        toast.success("Producto agregado correctamente")
         return redirect("/")
     }
 }

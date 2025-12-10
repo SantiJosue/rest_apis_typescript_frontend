@@ -2,6 +2,7 @@ import { Link, Form, useActionData, type ActionFunctionArgs, redirect } from "re
 import ErrorMessage from "../components/ErrorMessage";
 import { addProduct } from "../services/ProductService";
 import ProductForm from "../components/ProductForm";
+import { toast } from "sonner";
 
 // eslint-disable-next-line react-refresh/only-export-components
 export async function action({request} : ActionFunctionArgs) {
@@ -15,6 +16,9 @@ export async function action({request} : ActionFunctionArgs) {
     }    
 
     await addProduct(data)
+    toast.success("Producto guardado", {
+        description: "Se agregó correctamente a la base de datos"
+    });
 
     return redirect("/")
 }
