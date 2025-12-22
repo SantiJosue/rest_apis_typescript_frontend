@@ -6,10 +6,10 @@ type ProductFilterProps = {
   availability: "all" | "available" | "unvailable"
   priceOrder: "none" | "asc" | "desc"
   setAvailability: (value: "all" | "available" | "unvailable") => void
-  setPriceOder: Dispatch<React.SetStateAction<"none" | "asc" | "desc">>
+  setPriceOrder: Dispatch<React.SetStateAction<"none" | "asc" | "desc">>
 }
 
-export default function ProductFilter({value, onChange, availability, setAvailability, priceOrder, setPriceOder} : ProductFilterProps) {
+export default function ProductFilter({value, onChange, availability, setAvailability, priceOrder, setPriceOrder} : ProductFilterProps) {
   return (
     <>
         <div className="flex gap-4">
@@ -34,7 +34,7 @@ export default function ProductFilter({value, onChange, availability, setAvailab
               <select 
                 className="p-2 border border-gray-400 rounded-xs outline-0"
                 value={priceOrder}
-                onChange={e => setPriceOder(e.target.value as ProductFilterProps["priceOrder"])}
+                onChange={e => setPriceOrder(e.target.value as ProductFilterProps["priceOrder"])}
               >
                 <option value="none">Sin orden</option>
                 <option value="asc">Precio: menor a mayor</option>
