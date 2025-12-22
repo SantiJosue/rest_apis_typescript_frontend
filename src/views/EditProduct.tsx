@@ -19,6 +19,8 @@ export async function loader({ params }: LoaderFunctionArgs) {
 // eslint-disable-next-line react-refresh/only-export-components
 export async function action({ request, params }: ActionFunctionArgs) {
     const data = Object.fromEntries(await request.formData())
+    console.log(data);
+    
     let error = ""
     if (Object.values(data).includes("")) {
         error = "Todos los campos son obligatorios"

@@ -31,9 +31,9 @@ export async function action({params} : ActionFunctionArgs) {
 export default function ProductDetail({product} : ProductDetailProps) {
     const isAvailability = product.availability
     const fetcher = useFetcher()
-    const [isModalOpen, setIsModalOpen] = useState(false)
-    
+    const [isModalOpen, setIsModalOpen] = useState(false)  
     const navigate = useNavigate()
+    
     useEffect(() => {
         if(fetcher.data === "deleted") {
             toast.success("Producto eliminado", {
